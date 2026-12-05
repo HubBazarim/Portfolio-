@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-m36W6xJWZSCp66yXCFwPClAWL7nc/4SEGmVjfEZvLa4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; frame-src https://app.powerbi.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Victor Queiroz Bazarim | Análise de Dados e BI</title>
   <meta name="description" content="Portfólio de Victor Queiroz Bazarim: dashboards em Power BI, análise de dados, SQL, Excel e automação de processos com Python.">
-  <meta name="theme-color" content="#14171c">
+  <meta name="theme-color" content="#050505">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Victor Queiroz Bazarim | Análise de Dados e BI">
@@ -23,7 +25,7 @@
         if (localStorage.getItem('vb-tema') === 'claro') {
           h.setAttribute('data-theme', 'light');
           var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute('content', '#fbfaf7');
+          if (m) m.setAttribute('content', '#f4f6f7');
         }
         if (localStorage.getItem('vb-idioma') === 'en') {
           h.lang = 'en';
@@ -102,10 +104,10 @@
         <div class="hero__body">
           <ul class="hero__role" aria-label="Áreas de atuação">
             <li>Análise de dados</li>
+            <li>Pricing</li>
             <li>Inteligência comercial</li>
-            <li>Melhoria de processos</li>
           </ul>
-          <p class="hero__text">Estudante de Ciência da Computação, atuo na criação e manutenção de dashboards, no acompanhamento de KPIs, na análise de informações e na automação de processos.</p>
+          <p class="hero__text">Graduado em Ciência da Computação, trabalho com dados comerciais: dashboards em Power BI, KPIs de vendas e contratos, preço, margem e automação de rotinas. Passei pela Comgás e pela Dexco.</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#portfolio">Ver projetos</a>
             <a class="btn btn--ghost" href="pdfs/Curriculo,%20Victor%20Queiroz%20Bazarim%20-%20v7.pdf" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Baixar currículo (PDF)</a>
@@ -118,7 +120,7 @@
               <li>Python</li>
             </ul>
             <ul class="social">
-              <li><a href="https://www.linkedin.com/in/victor-queiroz-bazarim-401411167/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+              <li><a href="https://www.linkedin.com/in/victorbazarim/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
               <li><a href="https://github.com/HubBazarim" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a></li>
               <li><a href="https://www.instagram.com/victor_bazarim/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (abre em nova aba)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a></li>
             </ul>
@@ -182,12 +184,14 @@
           <li class="skill">
             <div class="skill__name"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><h3>Inteligência comercial</h3></div>
             <div class="skill__desc">
-              <p>Pricing, suporte a áreas comerciais e relacionamento com clientes, com soluções voltadas à eficiência operacional e à tomada de decisões.</p>
+              <p>Pricing, acompanhamento de carteira, contratos e metas, e análise de margem e rentabilidade para a diretoria.</p>
+              <ul class="tags"><li>SAP</li><li>Salesforce</li></ul>
             </div>
             <div>
               <p class="skill__label">Evidências</p>
               <ul class="proof">
-                <li><span>Experiência profissional, detalhada no</span> <a href="pdfs/Curriculo,%20Victor%20Queiroz%20Bazarim%20-%20v7.pdf" download>currículo (PDF)</a></li>
+                <li><a href="cases.html">Case Dexco: contratos pelo WhatsApp</a></li>
+                <li><a href="#trajetoria">Estágios na Comgás e na Dexco</a></li>
               </ul>
             </div>
           </li>
@@ -348,76 +352,131 @@
       <div class="container about">
         <div class="about__text">
           <h2 id="about-title">Sobre mim</h2>
-          <p class="about__lead">Interessado nas complexidades digitais, esse sou eu.</p>
-          <p>Sou o Victor, apaixonado por tecnologia, videogames e novos desafios. Estudante de Ciência da Computação, acredito que as melhores soluções são aquelas que simplificam o complexo e geram resultados reais.</p>
-          <p>Com formação técnica em Administração e Serviços Jurídicos, construí uma trajetória que une gestão, análise e tecnologia. Já atuei com processos administrativos, Pricing e análise de dados, desenvolvendo dashboards, acompanhando indicadores e implementando automações. Atualmente, busco evoluir em Power BI, Excel, SQL e Python, com foco em transformar dados em informações relevantes para a tomada de decisões.</p>
-          <p>Além da vida profissional, gosto muito de games, sou curioso por desenvolvimento web e estou sempre disposto a aprender, explorar novas tecnologias e encarar novas oportunidades.</p>
+          <p class="about__lead">Trabalho com dados comerciais: preço, margem, contratos e metas.</p>
+          <p>Sou o Victor, graduado em Ciência da Computação em 2026. Passei pelo Pricing da Dexco e pela inteligência comercial da Comgás, onde montei e mantive dashboards em Power BI e Salesforce, cruzei e validei bases em Excel e acompanhei KPIs de vendas, contratos, margem e rentabilidade.</p>
+          <p>Antes, foram quatro anos como escrevente em cartório: conferência de documentos, padronização de rotinas e a implantação do atendimento digital.</p>
+          <p>Fora do trabalho, gosto de games e de desenvolvimento web.</p>
         </div>
         <aside class="about__card" aria-labelledby="resumo-title">
           <h3 id="resumo-title">Em resumo</h3>
           <dl class="facts">
-            <div><dt>Formação</dt><dd>Ciência da Computação (cursando) e formação técnica em Administração e Serviços Jurídicos</dd></div>
-            <div><dt>Atuação</dt><dd>Análise de dados, inteligência comercial, Pricing e melhoria de processos</dd></div>
-            <div><dt>Ferramentas</dt><dd>Power BI, Excel, SQL e Python</dd></div>
+            <div><dt>Formação</dt><dd>Bacharel em Ciência da Computação (2026) e formação técnica em Administração e Serviços Jurídicos</dd></div>
+            <div><dt>Atuação</dt><dd>Análise de dados, Pricing e inteligência comercial</dd></div>
+            <div><dt>Ferramentas</dt><dd>Power BI, Salesforce, Excel, SAP, Python e SQL</dd></div>
             <div><dt>Fora do trabalho</dt><dd>Games e desenvolvimento web</dd></div>
           </dl>
         </aside>
       </div>
+
+      <!-- Trajetória: o traço de circuito se preenche com a rolagem e acende cada ponto -->
+      <div class="container" id="trajetoria">
+        <h3 class="xp-title">Trajetória</h3>
+        <ol class="xp" data-track>
+          <li class="xp__item">
+            <span class="xp__node" aria-hidden="true"></span>
+            <div class="xp__card">
+              <p class="xp__when">ago 2025 – mai 2026</p>
+              <h4 class="xp__org">Comgás</h4>
+              <p class="xp__role">Estágio em Análise de Dados</p>
+              <ul class="xp__list">
+                <li>Relatórios diários da carteira e dos contratos fechados e não fechados para a diretoria, com realizado e metas.</li>
+                <li>Dashboards no Power BI e no Salesforce; KPIs por vendedor, região e tipo de contrato.</li>
+                <li>Análise de margem e rentabilidade, comparando meses e anos.</li>
+                <li>Automação em Python que lê e-mails e atualiza no Excel o status de recebimento das faturas.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="xp__item">
+            <span class="xp__node" aria-hidden="true"></span>
+            <div class="xp__card">
+              <p class="xp__when">fev 2025 – jul 2025</p>
+              <h4 class="xp__org">Dexco</h4>
+              <p class="xp__role">Estágio em Pricing</p>
+              <ul class="xp__list">
+                <li>Relatórios diários de Pricing e painéis no Tableau e no Power BI para a diretoria.</li>
+                <li>Parametrização e cargas de preços no SAP; manuais e POPs do setor.</li>
+                <li>Testes e relatórios de um projeto de descontos no Salesforce.</li>
+                <li>Projeto de contratos pelo WhatsApp: fluxo de 6 para 3 etapas, aprovado pelo diretor comercial.</li>
+              </ul>
+              <a class="link-more" href="cases.html">Ver o case</a>
+            </div>
+          </li>
+          <li class="xp__item">
+            <span class="xp__node" aria-hidden="true"></span>
+            <div class="xp__card">
+              <p class="xp__when">mar 2020 – jun 2024</p>
+              <h4 class="xp__org">26º Cartório de Registro Civil (Vila Prudente)</h4>
+              <p class="xp__role">Escrevente Extrajudicial</p>
+              <ul class="xp__list">
+                <li>Conferência documental e de assinaturas, controle de cadastros e prevenção de fraudes.</li>
+                <li>Implantação e coordenação do atendimento digital do cartório.</li>
+                <li>Padronização de termos, modelos e rotinas; orientação de auxiliares e estagiários.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <!-- Contato (id "contact" mantido) -->
-    <section class="section section--band" id="contact" aria-labelledby="contact-title">
+    <!-- Perguntas rápidas: respostas prontas, sem IA -->
+    <section class="section section--band" aria-labelledby="ask-title">
+      <div class="container">
+        <div class="ask" data-ask>
+          <div class="ask__head">
+            <div class="ask__robot" aria-hidden="true"><svg class="scene scene--plain" viewBox="0 0 72 88" aria-hidden="true" focusable="false"><g class="rb"><line class="rb-antenna" x1="36" y1="5" x2="36" y2="13"/><circle class="rb-tip" cx="36" cy="5" r="3.2"/><rect class="rb-head" x="16" y="12" width="40" height="28" rx="9"/><g class="rb-face"><rect class="rb-glow" x="18" y="15" width="36" height="20" rx="10"/><rect class="rb-visor" x="22" y="19" width="28" height="12" rx="6"/><circle class="rb-eye" cx="30" cy="25" r="2.2"/><circle class="rb-eye" cx="42" cy="25" r="2.2"/></g><rect class="rb-neck" x="31" y="40" width="10" height="4" rx="1.5"/><rect class="rb-body" x="18" y="43" width="36" height="28" rx="8"/><rect class="rb-badge" x="31" y="51" width="10" height="10" rx="2.5"/><g class="rb-arm rb-arm-l"><rect x="9" y="45" width="7" height="20" rx="3.5"/></g><g class="rb-arm rb-arm-r"><rect x="56" y="45" width="7" height="20" rx="3.5"/></g><rect class="rb-base" x="20" y="73" width="32" height="9" rx="4.5"/><circle class="rb-bolt" cx="27" cy="77.5" r="1.8"/><circle class="rb-bolt" cx="36" cy="77.5" r="1.8"/><circle class="rb-bolt" cx="45" cy="77.5" r="1.8"/></g></svg></div>
+            <div>
+              <h2 id="ask-title">Pergunte ao robô</h2>
+              <p>Respostas curtas e prontas, tiradas do currículo do Victor.</p>
+            </div>
+          </div>
+          <ul class="ask__questions" aria-label="Perguntas">
+          <li><button class="ask__q" type="button" id="home-q1" aria-controls="home-a1" aria-expanded="false" data-ask-q>Quem é o Victor?</button></li>
+          <li><button class="ask__q" type="button" id="home-q2" aria-controls="home-a2" aria-expanded="false" data-ask-q>Com quais ferramentas ele trabalha?</button></li>
+          <li><button class="ask__q" type="button" id="home-q3" aria-controls="home-a3" aria-expanded="false" data-ask-q>O que ele fazia na Comgás?</button></li>
+          <li><button class="ask__q" type="button" id="home-q4" aria-controls="home-a4" aria-expanded="false" data-ask-q>E na Dexco?</button></li>
+          <li><button class="ask__q" type="button" id="home-q5" aria-controls="home-a5" aria-expanded="false" data-ask-q>Como falo com ele?</button></li>
+          </ul>
+          <div class="ask__bubble" aria-live="polite">
+            <p class="ask__intro" data-ask-intro>Escolha uma pergunta.</p>
+            <p class="ask__typing" data-ask-typing hidden><span></span><span></span><span></span><span class="visually-hidden">Respondendo…</span></p>
+          <div class="ask__a" id="home-a1" role="region" aria-labelledby="home-q1" data-ask-a hidden><p>Analista de dados e Pricing, graduado em Ciência da Computação em 2026. Fez estágio em análise de dados na Comgás e em Pricing na Dexco. Antes, trabalhou quatro anos como escrevente em cartório.</p></div>
+          <div class="ask__a" id="home-a2" role="region" aria-labelledby="home-q2" data-ask-a hidden><p>No dia a dia: Power BI, Salesforce, Excel e SAP. Em automação, Python. Também tem conhecimento em SQL, modelagem, análise exploratória e visualização de dados.</p></div>
+          <div class="ask__a" id="home-a3" role="region" aria-labelledby="home-q3" data-ask-a hidden><p>Relatórios diários da carteira e dos contratos para a diretoria, dashboards no Power BI e no Salesforce, KPIs por vendedor, região e tipo de contrato, e análise de margem e rentabilidade. Também criou uma automação em Python que lê e-mails e atualiza a planilha de faturas.</p></div>
+          <div class="ask__a" id="home-a4" role="region" aria-labelledby="home-q4" data-ask-a hidden><p>Relatórios diários de Pricing, painéis no Tableau e no Power BI e cargas de preços no SAP. O projeto dele no estágio levou o registro de contratos do e-mail para o WhatsApp. <a href="cases.html">Veja o case</a>.</p></div>
+          <div class="ask__a" id="home-a5" role="region" aria-labelledby="home-q5" data-ask-a hidden><p>Pelo e-mail <a href="mailto:queirozvitor11@gmail.com">queirozvitor11@gmail.com</a> ou pelo <a href="https://www.linkedin.com/in/victorbazarim/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (abre em nova aba)</span></a>. Os canais estão na seção <a href="#contact">Contato</a>.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato (id "contact" mantido). Sem formulário: só canais diretos. -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container contact">
         <div class="contact__intro">
           <h2 id="contact-title">Contato</h2>
-          <p>Estou sempre disposto a encarar novas oportunidades. Escreva pelo formulário ou direto no meu e-mail.</p>
-          <div class="email-box">
-            <a class="email-box__link" href="mailto:queirozvitor11@gmail.com">queirozvitor11@gmail.com</a>
-            <button class="btn btn--ghost btn--small" type="button" data-copy="queirozvitor11@gmail.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-copy-label>Copiar e-mail</span></button>
-          </div>
-          <p class="visually-hidden" role="status" data-copy-status></p>
-          <ul class="social">
-            <li><a href="https://www.linkedin.com/in/victor-queiroz-bazarim-401411167/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
-            <li><a href="https://github.com/HubBazarim" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a></li>
-            <li><a href="https://www.instagram.com/victor_bazarim/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (abre em nova aba)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a></li>
-          </ul>
+          <p>Quer conversar sobre uma vaga ou um projeto? O caminho mais rápido é o e-mail ou o LinkedIn.</p>
         </div>
-
-        <!-- O envio usa o EmailJS (serviço externo). A mensagem de sucesso só aparece
-             depois que o EmailJS confirma o envio. A Public Key é pública por definição;
-             nunca coloque a Private Key aqui. -->
-        <form class="contact-form" id="contact-form" novalidate
-              data-emailjs-key="My8Xt5qLi0IMnFo73"
-              data-emailjs-service="service_g4p5uu9"
-              data-emailjs-template="template_fh5hnhv"
-              data-fallback-email="queirozvitor11@gmail.com">
-          <div class="form-row">
-            <div class="field">
-              <label for="cf-name">Nome</label>
-              <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="cf-name-erro">
-              <p class="field__error" id="cf-name-erro" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span data-error-text></span></p>
-            </div>
-            <div class="field">
-              <label for="cf-email">E-mail</label>
-              <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="150" required aria-describedby="cf-email-erro">
-              <p class="field__error" id="cf-email-erro" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span data-error-text></span></p>
-            </div>
-          </div>
-          <div class="field">
-            <label for="cf-message">Mensagem</label>
-            <textarea id="cf-message" name="message" rows="5" maxlength="3000" required aria-describedby="cf-message-erro"></textarea>
-            <p class="field__error" id="cf-message-erro" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span data-error-text></span></p>
-          </div>
-          <div class="hp" aria-hidden="true">
-            <label for="cf-website">Deixe este campo vazio</label>
-            <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <div class="form-actions">
-            <button class="btn btn--primary" type="submit"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span data-submit-label>Enviar mensagem</span></button>
-            <p class="form-hint">Todos os campos são obrigatórios.</p>
-          </div>
-          <p class="form-status" role="status" data-form-status></p>
-        </form>
+        <ul class="contact-cards">
+          <li class="contact-card">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <h3>E-mail</h3>
+            <a class="contact-card__value" href="mailto:queirozvitor11@gmail.com">queirozvitor11@gmail.com</a>
+            <button class="btn btn--ghost btn--small" type="button" data-copy="queirozvitor11@gmail.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-copy-label>Copiar e-mail</span></button>
+          </li>
+          <li class="contact-card">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            <h3>LinkedIn</h3>
+            <a class="contact-card__value" href="https://www.linkedin.com/in/victorbazarim/" target="_blank" rel="noopener noreferrer">/in/victorbazarim<span class="visually-hidden"> (abre em nova aba)</span></a>
+            <p class="contact-card__note">Experiência completa e recomendações.</p>
+          </li>
+          <li class="contact-card">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <h3>Currículo</h3>
+            <a class="contact-card__value" href="pdfs/Curriculo,%20Victor%20Queiroz%20Bazarim%20-%20v7.pdf" download>Baixar PDF</a>
+            <p class="contact-card__note">Versão para imprimir ou anexar.</p>
+          </li>
+        </ul>
+        <p class="visually-hidden" role="status" data-copy-status></p>
       </div>
     </section>
 
@@ -451,7 +510,7 @@
         <h2>Contato</h2>
         <a href="mailto:queirozvitor11@gmail.com">queirozvitor11@gmail.com</a>
         <ul class="social">
-          <li><a href="https://www.linkedin.com/in/victor-queiroz-bazarim-401411167/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/victorbazarim/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
           <li><a href="https://github.com/HubBazarim" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a></li>
           <li><a href="https://www.instagram.com/victor_bazarim/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (abre em nova aba)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a></li>
         </ul>

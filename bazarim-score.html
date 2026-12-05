@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-m36W6xJWZSCp66yXCFwPClAWL7nc/4SEGmVjfEZvLa4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; frame-src https://app.powerbi.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Bazarim Score | Victor Queiroz Bazarim</title>
   <meta name="description" content="O Bazarim Score agora fica na seção de Projetos da página inicial.">
   <meta name="robots" content="noindex">
   <meta http-equiv="refresh" content="0; url=index.html#portfolio">
-  <meta name="theme-color" content="#14171c">
+  <meta name="theme-color" content="#050505">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Bazarim Score | Victor Queiroz Bazarim">
@@ -25,7 +27,7 @@
         if (localStorage.getItem('vb-tema') === 'claro') {
           h.setAttribute('data-theme', 'light');
           var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute('content', '#fbfaf7');
+          if (m) m.setAttribute('content', '#f4f6f7');
         }
         if (localStorage.getItem('vb-idioma') === 'en') {
           h.lang = 'en';

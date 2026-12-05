@@ -15,7 +15,8 @@
  *  - simulação do robô de cadastro, com dados fictícios
  *  - aviso quando um vídeo não pode ser reproduzido no navegador
  *  - botão "Copiar e-mail"
- *  - formulário de contato via EmailJS (carregado só quando o formulário é usado)
+ *  - perguntas rápidas ao robô (respostas prontas, sem IA)
+ *  - trajetória profissional com traço de circuito que acompanha a rolagem
  *  - ano atual no rodapé
  *  - idioma (português/inglês) e tema (escuro/claro), salvos no navegador
  *  - movimento: circuito no topo, linha até o card de vendas, reações do robô
@@ -210,7 +211,7 @@
 
     function sync() {
       if (button) button.setAttribute('aria-pressed', String(isLight()));
-      if (meta) meta.setAttribute('content', isLight() ? '#fbfaf7' : '#14171c');
+      if (meta) meta.setAttribute('content', isLight() ? '#f4f6f7' : '#050505');
     }
 
     sync();
@@ -1400,170 +1401,88 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Formulário de contato (EmailJS)                                     */
+  /* Perguntas rápidas ao robô: respostas prontas, escritas no HTML      */
+  /* (sem IA e sem servidor). O robô "digita" por um instante e mostra   */
+  /* a resposta; com movimento reduzido, a resposta aparece direto.      */
   /* ------------------------------------------------------------------ */
-  // SDK oficial atual do EmailJS. A Public Key é pública por definição;
-  // a Private Key NUNCA deve ser colocada neste arquivo.
-  var EMAILJS_SDK = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+  function initAsk() {
+    $$('[data-ask]').forEach(function (box) {
+      var buttons = $$('[data-ask-q]', box);
+      var answers = $$('[data-ask-a]', box);
+      var intro = $('[data-ask-intro]', box);
+      var typing = $('[data-ask-typing]', box);
+      var timer = null;
 
-  function loadScript(src) {
-    return new Promise(function (resolve, reject) {
-      var script = document.createElement('script');
-      script.src = src;
-      script.async = true;
-      script.onload = resolve;
-      script.onerror = function () { reject(new Error('Falha ao carregar ' + src)); };
-      document.head.appendChild(script);
-    });
-  }
-
-  function withTimeout(promise, ms) {
-    return new Promise(function (resolve, reject) {
-      var timer = window.setTimeout(function () { reject(new Error('Tempo esgotado')); }, ms);
-      promise.then(function (value) {
+      function open(button) {
+        var target = document.getElementById(button.getAttribute('aria-controls'));
+        if (!target) return;
         window.clearTimeout(timer);
-        resolve(value);
-      }, function (error) {
-        window.clearTimeout(timer);
-        reject(error);
-      });
-    });
-  }
-
-  function initContactForm() {
-    var form = $('#contact-form');
-    if (!form) return;
-
-    var config = {
-      publicKey: form.getAttribute('data-emailjs-key'),
-      service: form.getAttribute('data-emailjs-service'),
-      template: form.getAttribute('data-emailjs-template')
-    };
-    var fallbackEmail = form.getAttribute('data-fallback-email');
-    var status = $('[data-form-status]', form);
-    var submit = $('button[type="submit"]', form);
-    var submitLabel = $('[data-submit-label]', submit) || submit;
-    var submitText = norm(submitLabel.textContent);
-    var fields = $$('input[required], textarea[required]', form);
-    var honeypot = form.querySelector('[name="website"]');
-    var sdkPromise = null;
-
-    var messages = {
-      name: 'Informe seu nome.',
-      email: 'Informe seu e-mail.',
-      message: 'Escreva sua mensagem.',
-      emailFormat: 'Informe um e-mail válido, como nome@exemplo.com.'
-    };
-
-    function loadSdk() {
-      if (!sdkPromise) {
-        sdkPromise = loadScript(EMAILJS_SDK).then(function () {
-          if (!window.emailjs) throw new Error('EmailJS indisponível');
-          window.emailjs.init({
-            publicKey: config.publicKey,
-            blockHeadless: true,
-            limitRate: { id: 'portfolio-contato', throttle: 10000 }
-          });
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-expanded', String(b === button));
         });
-        sdkPromise.catch(function () { sdkPromise = null; }); // permite tentar de novo
-      }
-      return sdkPromise;
-    }
+        answers.forEach(function (a) { a.hidden = true; });
+        if (intro) intro.hidden = true;
 
-    // Carrega o SDK só quando a pessoa começa a usar o formulário
-    form.addEventListener('focusin', function () {
-      loadSdk().catch(function () { /* o envio mostra o erro, se acontecer */ });
-    }, { once: true });
-
-    function setFieldError(field, text) {
-      var error = document.getElementById(field.id + '-erro');
-      field.setAttribute('aria-invalid', text ? 'true' : 'false');
-      if (error) {
-        say($('[data-error-text]', error), text || '');
-        error.hidden = !text;
-      }
-    }
-
-    function checkField(field) {
-      var text = '';
-      if (!field.value.trim()) text = messages[field.name] || 'Preencha este campo.';  // chaves em português; say() traduz
-      else if (field.validity && field.validity.typeMismatch) text = messages.emailFormat;
-      setFieldError(field, text);
-      return !text;
-    }
-
-    fields.forEach(function (field) {
-      field.addEventListener('blur', function () {
-        if (field.value) checkField(field);
-      });
-      field.addEventListener('input', function () {
-        if (field.getAttribute('aria-invalid') === 'true') checkField(field);
-      });
-    });
-
-    function setStatus(state, text, withEmail) {
-      status.setAttribute('data-state', state);
-      render(status, function () {
-        status.textContent = t(text);
-        if (withEmail && fallbackEmail) {
-          var link = document.createElement('a');
-          link.href = 'mailto:' + fallbackEmail;
-          link.textContent = fallbackEmail;
-          status.appendChild(document.createTextNode(' '));
-          status.appendChild(link);
-          status.appendChild(document.createTextNode('.'));
+        function reveal() {
+          if (typing) typing.hidden = true;
+          target.hidden = false;
+          box.classList.remove('is-thinking');
+          box.classList.add('is-answering');
         }
+        if (reduceMotion.matches || !typing) {
+          reveal();
+        } else {
+          typing.hidden = false;
+          box.classList.add('is-thinking');
+          box.classList.remove('is-answering');
+          timer = window.setTimeout(reveal, 650);
+        }
+      }
+
+      buttons.forEach(function (button, i) {
+        button.addEventListener('click', function () { open(button); });
+        // setas navegam entre as perguntas (lista vertical ou em linhas)
+        button.addEventListener('keydown', function (event) {
+          var step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+          if (!step) return;
+          event.preventDefault();
+          buttons[(i + step + buttons.length) % buttons.length].focus();
+        });
       });
-    }
-
-    function setSending(sending) {
-      submit.disabled = sending;
-      if (sending) submit.setAttribute('aria-busy', 'true');
-      else submit.removeAttribute('aria-busy');
-      say(submitLabel, sending ? 'Enviando…' : submitText);
-    }
-
-    function fail() {
-      setStatus('error', 'Não foi possível enviar agora. Tente de novo em instantes ou escreva direto para', true);
-    }
-
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-
-      var invalid = fields.filter(function (field) { return !checkField(field); });
-      if (invalid.length) {
-        setStatus('error', 'Revise os campos destacados.');
-        invalid[0].focus();
-        return;
-      }
-
-      // Robôs costumam preencher o campo invisível: nada é enviado
-      if (honeypot && honeypot.value) {
-        fail();
-        return;
-      }
-
-      if (navigator.onLine === false) {
-        setStatus('error', 'Você parece estar sem conexão. Verifique a internet ou escreva para', true);
-        return;
-      }
-
-      setSending(true);
-      setStatus('sending', 'Enviando sua mensagem…');
-
-      withTimeout(loadSdk(), 12000)
-        .then(function () {
-          return withTimeout(window.emailjs.sendForm(config.service, config.template, form), 15000);
-        })
-        .then(function () {
-          // Só confirma depois da resposta positiva do EmailJS
-          form.reset();
-          fields.forEach(function (field) { field.setAttribute('aria-invalid', 'false'); });
-          setStatus('success', 'Mensagem enviada com sucesso. Obrigado pelo contato!');
-        })
-        .catch(fail)
-        .then(function () { setSending(false); });
     });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Trajetória: o traço do circuito acompanha a rolagem e acende cada   */
+  /* ponto quando a experiência entra na tela                            */
+  /* ------------------------------------------------------------------ */
+  function initTrack() {
+    var track = $('[data-track]');
+    if (!track) return;
+    var items = $$('.xp__item', track);
+    if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+      track.style.setProperty('--fill', '1');
+      items.forEach(function (item) { item.classList.add('is-lit'); });
+      return;
+    }
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var r = track.getBoundingClientRect();
+      var view = window.innerHeight * 0.7;
+      var p = Math.min(1, Math.max(0, (view - r.top) / Math.max(1, r.height)));
+      track.style.setProperty('--fill', p.toFixed(3));
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('is-lit'); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: '0px 0px -30% 0px' });
+    items.forEach(function (item) { io.observe(item); });
   }
 
   /* ------------------------------------------------------------------ */
@@ -1590,7 +1509,8 @@
   initSimulation();
   initVideos();
   initCopy();
-  initContactForm();
+  initAsk();
+  initTrack();
   initYear();
   initCircuit();
   initLeadLine();
